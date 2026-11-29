@@ -24,6 +24,7 @@ npm run build    # hazır sayt dist/ qovluğunda olacaq
 
 - `Hero`: Bakı vaxtı ilə canlı saat. Göyün rəngi gecə, sübh, gündüz və axşama görə dəyişir.
 - `Gallery`: salon üslubunda sərgi divarı. İçkilər SVG ilə kod üzərində çəkilmiş rəsm əsərləridir və hər birinin öz çərçivəsi var.
-- `LabelModal`: muzey etiketi, audio-gid (brauzerin səsləndirməsi), Türk qəhvəsi üçün fal.
+- `LabelModal`: muzey etiketi, «Audio dinlə» (hər əsərə 15 saniyəlik milli və ya klassik musiqi), Türk qəhvəsi üçün fal.
+  Musiqilər `public/audio/` qovluğundadır, kimə aid olduqları və lisenziyaları `src/data/music.js`-dədir. Hamısı Wikimedia Commons-dandır (public domain, CC0 və ya CC BY-SA).
 - `Studio`: ziyarətçi öz latte-artını çəkib divara asır (localStorage-də saxlanılır).
 - `Ticket`: masa ayırmaq üçün bilet. Biletdəki məlumatlar WhatsApp-a göndərilir.

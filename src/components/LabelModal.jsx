@@ -2,23 +2,19 @@ import { useEffect, useRef, useState } from 'react';
 import Frame from './Frame';
 import Painting from './Painting';
 import { fortunes } from '../data/works';
+import { music } from '../data/music';
 import { formatPrice } from '../lib/util';
 
-function pickVoice() {
-  const voices = window.speechSynthesis.getVoices();
-  return (
-    voices.find((v) => v.lang?.toLowerCase().startsWith('az')) ||
-    voices.find((v) => v.lang?.toLowerCase().startsWith('tr')) ||
-    null
-  );
-}
+const CLIP_SECONDS = 15;
 
 export default function LabelModal({ works, index, onClose, onMove, onReserve }) {
   const w = works[index];
+  const track = music[w.id];
   const closeRef = useRef(null);
-  const [speaking, setSpeaking] = useState(false);
+  const audioRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [fortune, setFortune] = useState(null);
-  const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -36,34 +32,40 @@ export default function LabelModal({ works, index, onClose, onMove, onReserve })
     };
   }, [onClose, onMove]);
 
+  // Əsər dəyişəndə və ya pəncərə bağlananda musiqi dayanır.
+  function stopAudio() {
+    const a = audioRef.current;
+    if (a) {
+      a.pause();
+      a.removeAttribute('src');
+      a.load();
+      audioRef.current = null;
+    }
+    setPlaying(false);
+    setProgress(0);
+  }
+
   useEffect(() => {
     setFortune(null);
-    if (canSpeak) window.speechSynthesis.cancel();
-    setSpeaking(false);
-  }, [index, canSpeak]);
+    stopAudio();
+  }, [index]);
 
-  useEffect(() => () => canSpeak && window.speechSynthesis.cancel(), [canSpeak]);
+  useEffect(() => () => stopAudio(), []);
 
-  function toggleGuide() {
-    const s = window.speechSynthesis;
-    if (speaking) {
-      s.cancel();
-      setSpeaking(false);
+  function toggleAudio() {
+    if (playing) {
+      stopAudio();
       return;
     }
-    const u = new SpeechSynthesisUtterance(`${w.title}. ${w.drink}, ${w.year}. ${w.medium}. ${w.note}`);
-    const v = pickVoice();
-    if (v) {
-      u.voice = v;
-      u.lang = v.lang;
-    } else {
-      u.lang = 'az-AZ';
-    }
-    u.rate = 0.92;
-    u.onend = () => setSpeaking(false);
-    u.onerror = () => setSpeaking(false);
-    s.speak(u);
-    setSpeaking(true);
+    const a = new Audio(track.src);
+    audioRef.current = a;
+    a.ontimeupdate = () => {
+      setProgress(Math.min(a.currentTime / CLIP_SECONDS, 1));
+      if (a.currentTime >= CLIP_SECONDS) stopAudio();
+    };
+    a.onended = stopAudio;
+    a.onerror = stopAudio;
+    a.play().then(() => setPlaying(true), stopAudio);
   }
 
   function readFortune() {
@@ -119,12 +121,35 @@ export default function LabelModal({ works, index, onClose, onMove, onReserve })
             <button type="button" onClick={() => onReserve(w.id)} className="btn btn-dark">
               Bu əsərlə masa ayır
             </button>
-            {canSpeak && (
-              <button type="button" onClick={toggleGuide} className="btn btn-ghost border-ink/35" aria-pressed={speaking}>
-                {speaking ? 'Audio-gidi dayandır' : 'Audio-gidi dinlə'}
+            {track && (
+              <button type="button" onClick={toggleAudio} className="btn btn-ghost border-ink/35" aria-pressed={playing}>
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                  {playing ? (
+                    <path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor" />
+                  ) : (
+                    <path d="M4 2.5v11l9.5-5.5z" fill="currentColor" />
+                  )}
+                </svg>
+                {playing ? 'Dayandır' : 'Audio dinlə'}
               </button>
             )}
           </div>
+
+          {track && (
+            <div className="mt-4 font-sans">
+              <div className="h-[3px] w-full overflow-hidden rounded-full bg-ink/10" aria-hidden="true">
+                <div className="h-full bg-oxblood transition-[width] duration-200 ease-linear" style={{ width: `${progress * 100}%` }} />
+              </div>
+              <p className="mt-2 text-[13px] text-ink/70">
+                <span className="font-serif text-[15px] italic text-ink">{track.title}</span>, {track.artist}
+                <span className="text-ink/50"> · {track.kind === 'milli' ? 'milli musiqi' : 'klassik musiqi'}, 15 san.</span>
+              </p>
+              <p className="mt-0.5 text-[11px] text-ink/50">
+                {track.license},{' '}
+                <a href={track.source} target="_blank" rel="noopener" className="link-u">Wikimedia Commons</a>
+              </p>
+            </div>
+          )}
         </article>
       </div>
 
