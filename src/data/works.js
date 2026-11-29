@@ -1,6 +1,6 @@
 // Sərgidəki əsərlər = menyudakı içkilər.
 // QEYD: qiymətlər nümunədir, kafenin real menyusu ilə əvəz edin.
-// hang: masaüstü divarda yerləşmə (vahid: divar eni 100, hündürlüyü 70)
+// hang: masaüstü divarda yerləşmə (vahid: divar eni 100, hündürlüyü 76, bax Gallery.jsx WALL_H)
 
 export const works = [
   {

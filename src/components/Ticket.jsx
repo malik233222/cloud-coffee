@@ -5,7 +5,14 @@ import { cafe } from '../data/works';
 function defaults() {
   const n = bakuNow();
   const h = (n.hour + 1) % 24;
-  return { name: '', date: n.date, time: `${String(h).padStart(2, '0')}:00`, people: 2 };
+  let date = n.date;
+  if (h === 0) {
+    // 23:xx-da növbəti saat sabahın 00:00-ıdır, tarix də bir gün irəli getməlidir
+    const d = new Date(`${n.date}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + 1);
+    date = d.toISOString().slice(0, 10);
+  }
+  return { name: '', date, time: `${String(h).padStart(2, '0')}:00`, people: 2 };
 }
 
 export default function Ticket({ works, drinkId, onDrinkChange }) {

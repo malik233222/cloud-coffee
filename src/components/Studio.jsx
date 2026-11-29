@@ -47,7 +47,10 @@ export default function Studio() {
   const canvasRef = useRef(null);
   const st = useRef({ down: false, x: 0, y: 0, r: 5, raf: 0, touched: false });
   const [name, setName] = useState('');
-  const [wall, setWall] = useState(() => storageGet(KEY, []));
+  const [wall, setWall] = useState(() => {
+    const saved = storageGet(KEY, []);
+    return Array.isArray(saved) ? saved : [];
+  });
   const [msg, setMsg] = useState('');
 
   const ctx = () => canvasRef.current.getContext('2d');
