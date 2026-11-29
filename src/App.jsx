@@ -25,7 +25,7 @@ export default function App() {
     <main className="bg-cloud text-ink">
       <Hero works={works} onOpenWork={openWork} />
       <Gallery works={works} onOpen={openWork} />
-      <Catalogue works={works} onOpen={openWork} />
+      <Catalogue onOpen={openWork} />
       <Studio />
       <Ticket works={works} drinkId={drinkId} onDrinkChange={setDrinkId} />
       <Info />

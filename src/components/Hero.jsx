@@ -105,11 +105,15 @@ export default function Hero({ works, onOpenWork }) {
         </a>
         <div className="hidden gap-7 font-sans text-[15px] md:flex">
           <a className="link-u" href="#sergi">Sərgi</a>
+          <a className="link-u" href="#menyu">Menyu</a>
           <a className="link-u" href="#emalatxana">Emalatxana</a>
           <a className="link-u" href="#masa">Masa ayır</a>
           <a className="link-u" href="#unvan">Ünvan</a>
         </div>
-        <a href="#masa" className="font-sans text-[15px] md:hidden link-u">Masa ayır</a>
+        <div className="flex gap-5 font-sans text-[15px] md:hidden">
+          <a href="#menyu" className="link-u">Menyu</a>
+          <a href="#masa" className="link-u">Masa ayır</a>
+        </div>
       </nav>
 
       <div className="mx-auto mt-auto w-full max-w-6xl px-6 pb-14 md:px-10 md:pb-20">

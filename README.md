@@ -14,7 +14,8 @@ npm run build    # hazır sayt dist/ qovluğunda olacaq
 
 ## Nəyi dəyişmək lazımdır
 
-- `src/data/works.js`: içkilər, qiymətlər (**hazırda nümunədir**), əsər adları, kurator qeydləri, ünvan və telefon.
+- `src/data/menu.js`: kafenin tam menyusu (içkilər və mətbəx, qiymətlər AZN). Saytdakı «Menyu» bölməsi buradan qurulur.
+- `src/data/works.js`: sərgi divarındakı 9 içki, əsər adları, kurator qeydləri, ünvan və telefon. Qiyməti dəyişəndə `menu.js`-də də dəyişin. `price: null` olsa, saytda «Barda soruşun» yazılır.
 - `pickForHour()`: hansı saatda hansı içki tövsiyə olunur.
 - `fortunes`: Türk qəhvəsi falının mətnləri.
 - Rənglər və şriftlər: `src/index.css` faylındakı `@theme` bölməsi.

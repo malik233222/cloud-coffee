@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Frame from './Frame';
 import Painting from './Painting';
 import { fortunes } from '../data/works';
+import { formatPrice } from '../lib/util';
 
 function pickVoice() {
   const voices = window.speechSynthesis.getVoices();
@@ -71,8 +72,6 @@ export default function LabelModal({ works, index, onClose, onMove, onReserve })
     setFortune(next);
   }
 
-  const price = Number.isInteger(w.price) ? `${w.price}` : w.price.toFixed(2).replace('.', ',');
-
   return (
     <div
       className="fixed inset-0 z-50 overflow-y-auto bg-oxblood-deep text-cloud"
@@ -100,10 +99,8 @@ export default function LabelModal({ works, index, onClose, onMove, onReserve })
             <dd>Cloud Coffee Bar baristaları</dd>
             <dt className="text-ink/60">Texnika</dt>
             <dd>{w.medium}</dd>
-            <dt className="text-ink/60">Ölçü</dt>
-            <dd>{w.size}</dd>
             <dt className="text-ink/60">Qiymət</dt>
-            <dd>{price} ₼</dd>
+            <dd className="tabular-nums">{formatPrice(w.price)}</dd>
           </dl>
 
           <p className="mt-6 border-t border-ink/15 pt-5 font-serif text-[17px] leading-[1.65]">{w.note}</p>

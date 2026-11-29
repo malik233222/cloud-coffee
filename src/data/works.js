@@ -1,5 +1,5 @@
 // Sərgidəki əsərlər = menyudakı içkilər.
-// QEYD: qiymətlər nümunədir, kafenin real menyusu ilə əvəz edin.
+// Qiymətlər real menyudandır (bax menu.js). price: null olan içkinin qiyməti hələ verilməyib.
 // hang: masaüstü divarda yerləşmə (vahid: divar eni 100, hündürlüyü 76, bax Gallery.jsx WALL_H)
 
 export const works = [
@@ -9,8 +9,7 @@ export const works = [
     title: 'Bulud üstündə bulud',
     year: 2026,
     medium: 'Espresso, buxarlanmış süd, qalın köpük',
-    size: '180 ml',
-    price: 6,
+    price: 7.6,
     note: 'Adımıza ən yaxın əsər. Üst qatdakı köpük bulud kimidir: əvvəl onu hiss edirsən, sonra qəhvəyə çatırsan.',
     frame: 'gilt',
     mat: true,
@@ -36,8 +35,7 @@ export const works = [
     title: 'Tək nöqtə',
     year: 2026,
     medium: 'Arabika, 9 bar təzyiq, krema',
-    size: '30 ml',
-    price: 4,
+    price: 4.6,
     note: 'Əsərin hamısı bir qurtumdur. Rəssam artıq heç nə əlavə etməyib və tamaşaçıdan da bunu gözləyir.',
     frame: 'black',
     mat: true,
@@ -52,8 +50,7 @@ export const works = [
     title: 'Xəzər, küləksiz gün',
     year: 2026,
     medium: 'Espresso, isti su',
-    size: '250 ml',
-    price: 5,
+    price: 6.7,
     note: 'Geniş, sakit və tünd bir səth. Uzun söhbətlər üçün çəkilmiş peyzaj.',
     frame: 'black',
     mat: false,
@@ -75,13 +72,12 @@ export const works = [
   },
   {
     id: 'matca',
-    drink: 'Matça latte',
+    drink: 'Matcha Latte Blue Sky',
     title: 'Yaşıl Ada',
     year: 2026,
-    medium: 'Matça, süd, bir az bal',
-    size: '300 ml',
-    price: 7,
-    note: 'Əsər küçəmizin adını daşıyır. Qəhvə deyil, amma onu sərgidən çıxarmağa əlimiz gəlmədi.',
+    medium: 'Matça, süd',
+    price: 9.9,
+    note: 'Əsər küçəmizin adını daşıyır. Qəhvə deyil, amma onu sərgidən çıxarmağa əlimiz gəlmədi. Menyudakı adı isə göyə baxır: Blue Sky.',
     frame: 'canvas',
     mat: false,
     seed: 41,
@@ -106,8 +102,7 @@ export const works = [
     title: 'Ağ Şəhər, səhər tezdən',
     year: 2026,
     medium: 'Espresso, çox süd, nazik köpük',
-    size: '300 ml',
-    price: 6.5,
+    price: 7.1,
     note: 'Səhər işə gedənlər üçün yumşaq kompozisiya. Rənglər açıqdır, çünki gün hələ başlamayıb.',
     frame: 'oak',
     mat: false,
@@ -133,8 +128,7 @@ export const works = [
     title: 'Fincanın dibində',
     year: 2026,
     medium: 'İncə üyüdülmüş qəhvə, cəzvə və bir az səbir',
-    size: '70 ml',
-    price: 4.5,
+    price: null,
     note: 'Qəhvəni içib qurtarandan sonra da əsər davam edir. Fincanı çevirin, falınıza baxaq.',
     frame: 'gilt',
     mat: false,
@@ -146,12 +140,11 @@ export const works = [
   },
   {
     id: 'raf',
-    drink: 'Raf',
+    drink: 'Raff Coffee',
     title: 'Vanil etüdü',
     year: 2026,
     medium: 'Espresso, qaymaq, vanil şəkəri',
-    size: '250 ml',
-    price: 7,
+    price: 8.2,
     note: 'Bakının ən sevilən şirin qəhvəsi. Kurator etiraf edir ki, bu etüdü təkrar-təkrar görmək istəyir.',
     frame: 'oak',
     mat: true,
@@ -171,14 +164,13 @@ export const works = [
     mobile: 'mt-10',
   },
   {
-    id: 'soyuq',
-    drink: 'Soyuq dəm',
+    id: 'iced-amerikano',
+    drink: 'Iced Americano',
     title: 'Gecə növbəsi',
     year: 2026,
-    medium: '18 saat soyuq suda dəmlənmiş qəhvə, buz',
-    size: '350 ml',
-    price: 6.5,
-    note: 'Bu əsər gecə yaranır. Biz də gecələr açığıq, ona görə bir-birimizi yaxşı başa düşürük.',
+    medium: 'Espresso, soyuq su, buz',
+    price: 6.9,
+    note: 'Tünd, soyuq və sakit. Gecə növbəsində oyaq qalanlar üçündür. Biz də gecələr açığıq, ona görə bir-birimizi yaxşı başa düşürük.',
     frame: 'black',
     mat: false,
     seed: 83,
@@ -202,8 +194,7 @@ export const works = [
     title: 'Ürək, əllə çəkilmiş',
     year: 2026,
     medium: 'İkiqat ristretto, mikroköpük',
-    size: '160 ml',
-    price: 6,
+    price: 6.5,
     note: 'Hər fincanda ürək bir az fərqli alınır. Bu, əsərin qüsuru deyil, imzasıdır.',
     frame: 'thin',
     mat: true,
@@ -216,7 +207,7 @@ export const works = [
 
 // Günün saatına görə kuratorun seçimi (Bakı vaxtı)
 export function pickForHour(h) {
-  if (h < 5) return 'soyuq';
+  if (h < 5) return 'iced-amerikano';
   if (h < 9) return 'latte';
   if (h < 12) return 'kapucino';
   if (h < 15) return 'amerikano';

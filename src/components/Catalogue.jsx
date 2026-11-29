@@ -1,32 +1,70 @@
-export default function Catalogue({ works, onOpen }) {
-  const fmt = (p) => (Number.isInteger(p) ? `${p}` : p.toFixed(2).replace('.', ','));
+import { useState } from 'react';
+import { menu } from '../data/menu';
+import { formatPrice } from '../lib/util';
+
+function Row({ item, onOpen }) {
+  const content = (
+    <>
+      <span className={item.work ? 'link-u decoration-ink/30' : ''}>{item.name}</span>
+      <span className="shrink-0 tabular-nums">{formatPrice(item.price)}</span>
+    </>
+  );
+  const cls = 'flex w-full items-baseline justify-between gap-4 py-2 text-left font-sans text-[15px]';
   return (
-    <section className="bg-cloud py-16 md:py-20" aria-labelledby="kataloq-basliq">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-[18rem_1fr] md:px-10">
-        <div>
-          <h2 id="kataloq-basliq" className="font-serif text-[2rem] leading-tight">Sərgi kataloqu</h2>
-          <p className="mt-3 max-w-xs font-sans text-[15px] leading-relaxed text-ink/75">
-            Tələsənlər üçün eyni əsərlər, adi menyu kimi. Adın üstünə toxunsanız, etiketi açılacaq.
-          </p>
-        </div>
-        <ul className="divide-y divide-ink/15 border-y border-ink/15">
-          {works.map((w) => (
-            <li key={w.id}>
+    <li className="border-b border-ink/10 last:border-b-0">
+      {item.work ? (
+        <button type="button" onClick={() => onOpen(item.work)} className={`${cls} hover:bg-cloud-deep/50`} title="Sərgidəki etiketini aç">
+          {content}
+        </button>
+      ) : (
+        <div className={cls}>{content}</div>
+      )}
+    </li>
+  );
+}
+
+export default function Catalogue({ onOpen }) {
+  const [tab, setTab] = useState(menu[0].id);
+  const group = menu.find((g) => g.id === tab);
+
+  return (
+    <section id="menyu" className="scroll-mt-4 bg-cloud py-16 md:py-24" aria-labelledby="menyu-basliq">
+      <div className="mx-auto max-w-6xl px-6 md:px-10">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <h2 id="menyu-basliq" className="font-serif text-[clamp(2rem,3.6vw,3rem)] leading-[1.05]">Menyu</h2>
+            <p className="mt-3 max-w-md font-sans text-[15px] leading-relaxed text-ink/75">
+              Bütün içkilər və mətbəx. Altından xətt çəkilmiş içkilər sərgidə də asılıb: adına toxunsanız, etiketi açılacaq.
+              Qiymətlər manatladır.
+            </p>
+          </div>
+          <div className="flex gap-2 font-sans text-[15px]" role="tablist" aria-label="Menyu bölmələri">
+            {menu.map((g) => (
               <button
+                key={g.id}
                 type="button"
-                onClick={() => onOpen(w.id)}
-                className="grid w-full grid-cols-[1fr_auto] items-baseline gap-x-6 py-3.5 text-left hover:bg-cloud-deep/50 md:grid-cols-[1fr_12rem_5rem_4rem]"
+                role="tab"
+                aria-selected={tab === g.id}
+                aria-controls={`menyu-${g.id}`}
+                onClick={() => setTab(g.id)}
+                className={`btn ${tab === g.id ? 'btn-dark' : 'btn-ghost border-ink/35'}`}
               >
-                <span className="font-serif text-lg">
-                  {w.drink} <span className="text-ink/60 italic">«{w.title}»</span>
-                </span>
-                <span className="hidden font-sans text-[14px] text-ink/65 md:block">{w.medium}</span>
-                <span className="hidden font-sans text-[14px] text-ink/65 md:block">{w.size}</span>
-                <span className="text-right font-sans text-[15px] tabular-nums">{fmt(w.price)} ₼</span>
+                {g.label}
               </button>
-            </li>
+            ))}
+          </div>
+        </div>
+
+        <div id={`menyu-${group.id}`} role="tabpanel" className="mt-12 gap-x-12 sm:columns-2 lg:columns-3">
+          {group.sections.map((s) => (
+            <div key={s.title} className="mb-10 break-inside-avoid">
+              <h3 className="border-b border-ink/25 pb-2 font-serif text-xl">{s.title}</h3>
+              <ul>
+                {s.items.map((item) => <Row key={item.name} item={item} onOpen={onOpen} />)}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );

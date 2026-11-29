@@ -19,6 +19,11 @@ export function shade(hex, amt) {
   return `rgb(${r},${g},${b})`;
 }
 
+// Qiymət: 4.6 -> "4,60 ₼". Qiymət verilməyibsə (null) barda soruşmağı təklif edir.
+export function formatPrice(p) {
+  return typeof p === 'number' ? `${p.toFixed(2).replace('.', ',')} ₼` : 'Barda soruşun';
+}
+
 const TZ = 'Asia/Baku';
 
 export function bakuNow() {
