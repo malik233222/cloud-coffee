@@ -28,7 +28,7 @@ export default function Gallery({ works, onOpen }) {
   }, []);
 
   return (
-    <section id="sergi" className="wall-bg scroll-mt-4 py-16 text-cloud md:py-24" aria-labelledby="sergi-basliq">
+    <section id="sergi" className="wall-bg scroll-mt-4 overflow-x-clip py-16 text-cloud md:py-24" aria-labelledby="sergi-basliq">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <div
           ref={wallRef}

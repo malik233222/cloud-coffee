@@ -44,7 +44,7 @@ export default function Ticket({ works, drinkId, onDrinkChange }) {
   }
 
   return (
-    <section id="masa" className="scroll-mt-4 bg-cloud py-16 md:py-24" aria-labelledby="masa-basliq">
+    <section id="masa" className="scroll-mt-4 overflow-x-clip bg-cloud py-16 md:py-24" aria-labelledby="masa-basliq">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-2 md:px-10">
         <form onSubmit={send} className="max-w-md" noValidate>
           <h2 id="masa-basliq" className="font-serif text-[clamp(2rem,3.6vw,3rem)] leading-[1.05]">Masa ayır</h2>
@@ -58,13 +58,13 @@ export default function Ticket({ works, drinkId, onDrinkChange }) {
               <input className="field" value={f.name} onChange={set('name')} autoComplete="given-name" aria-invalid={!!error} />
             </label>
             <div className="grid grid-cols-2 gap-4">
-              <label className="grid gap-2">
+              <label className="grid min-w-0 gap-2">
                 Tarix
-                <input type="date" className="field" value={f.date} onChange={set('date')} />
+                <input type="date" className="field w-full min-w-0" value={f.date} onChange={set('date')} />
               </label>
-              <label className="grid gap-2">
+              <label className="grid min-w-0 gap-2">
                 Saat
-                <input type="time" className="field" value={f.time} onChange={set('time')} />
+                <input type="time" className="field w-full min-w-0" value={f.time} onChange={set('time')} />
               </label>
             </div>
             <label className="grid gap-2">
@@ -95,7 +95,7 @@ export default function Ticket({ works, drinkId, onDrinkChange }) {
             <div className="ticket-main">
               <p className="font-sans text-[13px] text-ink/60">Giriş bileti № {serial}</p>
               <p className="mt-2 font-serif text-[1.7rem] italic leading-tight">Fincanda portretlər</p>
-              <p className="font-sans text-[14px] text-ink/70">Daimi ekspozisiya, Cloud Coffee Bar</p>
+              <p className="mt-2 font-sans text-[14px] text-ink/70">Daimi ekspozisiya, Cloud Coffee Bar</p>
               <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 font-sans text-[14px]">
                 <div><dt className="text-ink/55">Qonaq</dt><dd className="font-serif text-[17px]">{f.name.trim() || '...'}</dd></div>
                 <div><dt className="text-ink/55">Nəfər</dt><dd className="font-serif text-[17px]">{f.people}</dd></div>

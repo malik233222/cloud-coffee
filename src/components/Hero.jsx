@@ -100,8 +100,8 @@ export default function Hero({ works, onOpenWork }) {
       </div>
 
       <nav className="mx-auto flex w-full max-w-6xl items-baseline justify-between gap-6 px-6 pt-6 md:px-10">
-        <a href="#" className="font-serif text-2xl italic leading-none">
-          Cloud <span className="font-sans text-sm not-italic opacity-80">Coffee Bar, Ağ Şəhər</span>
+        <a href="#" className="whitespace-nowrap font-serif text-2xl italic leading-none">
+          Cloud <span className="font-sans text-sm not-italic opacity-80">Coffee Bar<span className="hidden sm:inline">, Ağ Şəhər</span></span>
         </a>
         <div className="hidden gap-7 font-sans text-[15px] md:flex">
           <a className="link-u" href="#sergi">Sərgi</a>
@@ -110,7 +110,7 @@ export default function Hero({ works, onOpenWork }) {
           <a className="link-u" href="#masa">Masa ayır</a>
           <a className="link-u" href="#unvan">Ünvan</a>
         </div>
-        <div className="flex gap-5 font-sans text-[15px] md:hidden">
+        <div className="flex gap-4 whitespace-nowrap font-sans text-[15px] md:hidden">
           <a href="#menyu" className="link-u">Menyu</a>
           <a href="#masa" className="link-u">Masa ayır</a>
         </div>
