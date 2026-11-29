@@ -1,0 +1,28 @@
+# Cloud Coffee Bar, Ağ Şəhər: sayt
+
+React 19 + Tailwind CSS 4 + Vite.
+
+## İşə salmaq
+
+```bash
+npm install
+npm run dev      # lokal: http://localhost:5173
+npm run build    # hazır sayt dist/ qovluğunda olacaq
+```
+
+`dist/` qovluğunu istənilən statik hostinqə (Netlify, Vercel, GitHub Pages, cPanel) yükləmək olar.
+
+## Nəyi dəyişmək lazımdır
+
+- `src/data/works.js`: içkilər, qiymətlər (**hazırda nümunədir**), əsər adları, kurator qeydləri, ünvan və telefon.
+- `pickForHour()`: hansı saatda hansı içki tövsiyə olunur.
+- `fortunes`: Türk qəhvəsi falının mətnləri.
+- Rənglər və şriftlər: `src/index.css` faylındakı `@theme` bölməsi.
+
+## Struktur
+
+- `Hero`: Bakı vaxtı ilə canlı saat. Göyün rəngi gecə, sübh, gündüz və axşama görə dəyişir.
+- `Gallery`: salon üslubunda sərgi divarı. İçkilər SVG ilə kod üzərində çəkilmiş rəsm əsərləridir və hər birinin öz çərçivəsi var.
+- `LabelModal`: muzey etiketi, audio-gid (brauzerin səsləndirməsi), Türk qəhvəsi üçün fal.
+- `Studio`: ziyarətçi öz latte-artını çəkib divara asır (localStorage-də saxlanılır).
+- `Ticket`: masa ayırmaq üçün bilet. Biletdəki məlumatlar WhatsApp-a göndərilir.
